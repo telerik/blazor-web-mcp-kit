@@ -1,0 +1,177 @@
+﻿@page "/"
+@inherits WebMcpComponentBase
+@using System.Text.Json
+
+<PageTitle>WebMCP Todo Demo</PageTitle>
+
+<div class="todo-page">
+    <div class="disclaimer">
+        <strong>🧪 Playground</strong>
+        This page demonstrates live <a href="https://www.nuget.org/packages/Blazor.WebMcpKit" target="_blank" rel="noopener">Blazor.WebMcpKit</a>
+        tool registration via WebMCP. The tools below are exposed to any compatible AI agent
+        connected to this browser session. To invoke them, point an agent at this page &mdash;
+        for example using the
+        <a href="https://www.telerik.com/blazor-ui/documentation/ai/web-mcp/extension" target="_blank" rel="noopener">Telerik WebMCP browser extension</a>.
+    </div>
+
+    <h1>Todo List</h1>
+
+    <ul class="todo-list">
+        @foreach (var item in _todos)
+        {
+            <li class="todo-item @(item.Done ? "done" : "")">
+                <span class="todo-check">@(item.Done ? "✓" : "○")</span>
+                <span class="todo-text">@item.Text</span>
+                <code class="todo-id">@item.Id</code>
+            </li>
+        }
+    </ul>
+
+    <div class="tool-status">
+        <span class="tool-name">clear_completed</span>
+        @if (!_clearCompletedRegistered)
+        {
+            <span class="badge bg-success">✓ registered — @_todos.Count(t => t.Done) done item(s) ready to clear</span>
+        }
+        else
+        {
+            <span class="badge bg-secondary">✗ not registered — no completed items</span>
+        }
+    </div>
+</div>
+
+@code {
+    private record TodoItem(string Id, string Text, bool Done);
+
+    private readonly List<TodoItem> _todos =
+    [
+        new("aabb1122", "Review pull request", false),
+        new("ccdd3344", "Write release notes", true),
+    ];
+
+    private const string ClearCompletedToolName = "clear_completed";
+    private bool _clearCompletedRegistered;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        await SyncClearCompletedToolAsync();
+    }
+
+    private async Task SyncClearCompletedToolAsync()
+    {
+        var shouldExist = _todos.Any(t => t.Done);
+
+        if (shouldExist && !_clearCompletedRegistered)
+        {
+            await WebMcpRegistry.RegisterToolAsync(BuildClearCompletedDefinition());
+            _clearCompletedRegistered = true;
+        }
+        else if (!shouldExist && _clearCompletedRegistered)
+        {
+            await WebMcpRegistry.UnregisterToolAsync(ClearCompletedToolName);
+            _clearCompletedRegistered = false;
+        }
+    }
+
+    private WebMcpToolDefinition BuildClearCompletedDefinition() => new()
+    {
+        Name = ClearCompletedToolName,
+        Description = "Removes all completed todo items from the list. " +
+                      "Only available when at least one item is marked done.",
+        Annotations = new WebMcpToolAnnotations(ReadOnlyHint: false),
+        InputSchema = new WebMcpInputSchema { Type = "object" },
+        Execute = async _ =>
+        {
+            var count = _todos.Count(t => t.Done);
+            await Task.Delay(10);
+            _todos.RemoveAll(t => t.Done);
+            StateHasChanged();
+            return $"Cleared {count} completed item(s). {_todos.Count} remaining.";
+        },
+    };
+
+    [WebMcpTool("add_todo",
+        Description = "Adds a new item to the todo list. Returns the new item's ID.",
+        ReadOnly = false)]
+    public string AddTodo(
+        [WebMcpParam("Text of the todo item.", Required = true)] string text)
+    {
+        var id = Guid.NewGuid().ToString("N")[..8];
+        _todos.Add(new TodoItem(id, text, false));
+        StateHasChanged();
+        return $"Added todo with ID '{id}': {text}";
+    }
+
+    [WebMcpTool("complete_todo",
+        Description = "Marks a todo item as completed given its ID.",
+        ReadOnly = false)]
+    public bool CompleteTodo(
+        [WebMcpParam("ID of the todo item to complete.", Required = true)] string id)
+    {
+        var idx = _todos.FindIndex(t => t.Id == id);
+        if (idx < 0) return false;
+
+        _todos[idx] = _todos[idx] with { Done = true };
+        StateHasChanged();
+        return true;
+    }
+
+    [WebMcpTool("list_todos",
+        Description = "Returns the full todo list as a structured summary.",
+        ReadOnly = true)]
+    public string ListTodos(
+        [WebMcpParam("Filter by status.", Enum = ["all", "done", "pending"], EnumTitles = ["All Items", "Done", "Pending Only"])]
+        string status = "all")
+    {
+        var filtered = status switch
+        {
+            "done" => _todos.Where(t => t.Done),
+            "pending" => _todos.Where(t => !t.Done),
+            _ => _todos.AsEnumerable()
+        };
+
+        var lines = filtered.Select(t => $"[{t.Id}] {(t.Done ? "✓" : "○")} {t.Text}");
+        return string.Join('\n', lines) is { Length: > 0 } result ? result : "No items.";
+    }
+
+    [WebMcpTool("export_todos",
+        Description = "Exports the todo list as JSON or CSV.",
+        ReadOnly = true)]
+    public string ExportTodos(
+        [WebMcpParam("Export format.", Enum = ["json", "csv"])] string format = "json",
+        [WebMcpIgnore] ILogger<Home> logger = null!)
+    {
+        logger?.LogInformation("Exporting todos in {Format} format", format);
+
+        return format switch
+        {
+            "csv" => string.Join('\n', _todos.Select(t => $"{t.Id},{t.Text},{t.Done}")),
+            _ => JsonSerializer.Serialize(_todos)
+        };
+    }
+
+    [WebMcpTool("search_todos",
+        Description = "Searches the todo list by keyword and returns matching items.",
+        ReadOnly = true)]
+    public string SearchTodos(
+        [WebMcpParam("Search keyword.", Required = true)] string query,
+        [WebMcpParam("When true, only return completed items.")] bool doneOnly = false)
+    {
+        var results = _todos
+            .Where(t => t.Text.Contains(query, StringComparison.OrdinalIgnoreCase))
+            .Where(t => !doneOnly || t.Done)
+            .Select(t => $"[{t.Id}] {t.Text} ({(t.Done ? "done" : "pending")})")
+            .ToList();
+
+        return results.Count == 0 ? "No items found." : string.Join('\n', results);
+    }
+
+    public new async ValueTask DisposeAsync()
+    {
+        if (_clearCompletedRegistered)
+            await WebMcpRegistry.UnregisterToolAsync(ClearCompletedToolName);
+
+        await base.DisposeAsync();
+    }
+}

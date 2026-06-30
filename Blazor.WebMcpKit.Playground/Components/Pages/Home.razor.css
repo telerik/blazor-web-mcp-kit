@@ -1,0 +1,99 @@
+.todo-page {
+  max-width: 520px;
+  margin: 3rem auto;
+    font-family: system-ui, sans-serif;
+}
+
+.disclaimer {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: #1e40af;
+    line-height: 1.55;
+}
+
+    .disclaimer a {
+        color: #1d4ed8;
+        font-weight: 500;
+    }
+
+    .disclaimer a:hover {
+        text-decoration: underline;
+    }
+
+.todo-page h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #1a1a2e;
+}
+
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+border-bottom: 1px solid #e2e8f0;
+    transition: background 0.15s;
+}
+
+    .todo-item:last-child {
+        border-bottom: none;
+    }
+
+    .todo-item.done .todo-text {
+        text-decoration: line-through;
+        color: #94a3b8;
+    }
+
+.todo-check {
+    font-size: 0.85rem;
+  width: 1.2rem;
+    text-align: center;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.todo-item.done .todo-check {
+    color: #22c55e;
+}
+
+.todo-text {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.todo-id {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    background: #f1f5f9;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+}
+
+.tool-status {
+  display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+}
+
+.tool-name {
+    font-family: monospace;
+    background: #f1f5f9;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+ color: #334155;
+}

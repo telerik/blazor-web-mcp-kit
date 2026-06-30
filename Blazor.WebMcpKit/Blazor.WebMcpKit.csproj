@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Blazor.WebMcpKit</RootNamespace>
+    <AssemblyName>Blazor.WebMcpKit</AssemblyName>
+
+    <!-- NuGet packaging -->
+    <PackageId>Blazor.WebMcpKit</PackageId>
+    <Version>1.0.0-preview.1</Version>
+    <Authors>Your Name</Authors>
+    <Company>Your Company</Company>
+    <Product>Blazor.WebMcpKit</Product>
+    <Description>
+      JS-free C# API to register Blazor component methods as WebMCP tools
+      for document.modelContext in Chrome. Supports attribute-based and
+      programmatic registration, JSON Schema generation, cross-origin exposure
+      controls, and full tool lifecycle management.
+    </Description>
+    <PackageTags>blazor;webmcp;ai;chrome;browser-ai;mcp;model-context-protocol</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/yourorg/Blazor.WebMcpKit</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Security\**" />
+    <Content Remove="Security\**" />
+    <EmbeddedResource Remove="Security\**" />
+    <None Remove="Security\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.*" />
+  </ItemGroup>
+
+</Project>
