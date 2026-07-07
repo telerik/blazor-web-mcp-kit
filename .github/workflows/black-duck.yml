@@ -1,0 +1,57 @@
+name: BlackDuck scan
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "Blazor.WebMcpKit/**"
+
+  schedule:
+    - cron: "0 0 * * 1" # Every Monday at midnight UTC
+
+  workflow_call:
+    inputs:
+      fail-on-scan-error:
+        description: "Fail the workflow if the scan fails"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  id-token: write # Required by Akeyless
+  contents: write
+  packages: read
+  security-events: write # Required for Black Duck to report security findings
+
+jobs:
+  scan:
+    runs-on: windows-latest # Use Windows runner
+    steps:
+      - name: Check out branch
+        uses: telerik/actions/checkout@master
+        with:
+          fetch-depth: 0 # Fetch all branches
+
+      - name: Build
+        run: dotnet build Blazor.WebMcpKit/Blazor.WebMcpKit.csproj --configuration Release
+
+      - name: Scan project
+        uses: telerik/actions/black-duck-scan@master
+        with:
+          akeyless-access-id: ${{ secrets.GH_AKEYLESS_ACCESS_ID }}
+          additional-parameters: >-
+            --detect.detector.search.depth=30
+            --detect.detector.buildless true
+            --detect.excluded.directories="/.bridge/Blackduck SCA Detect Execution/detect/tools/,/bin/,/obj/packages/,/Blazor.WebMcpKit.Playground/"
+            --detect.excluded.detector.types=NPM,YARN
+            --detect.impact.analysis.enabled=true
+            --aggressiveness-level high
+          source: ${{ github.workspace }}/Blazor.WebMcpKit
+          skip-checkout: true
+          fail-on-scan-error: ${{ github.event_name == 'pull_request' || (inputs.fail-on-scan-error && github.event_name != 'schedule') }}
+          blackduck-project-group: Web
