@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blazor.WebMcpKit", "Blazor.WebMcpKit\Blazor.WebMcpKit.csproj", "{9AA98223-1718-DF64-BACE-ADA9A1B06327}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blazor.WebMcpKit.Playground", "Blazor.WebMcpKit.Playground\Blazor.WebMcpKit.Playground.csproj", "{A01D3367-9983-A75C-F63F-33FDB1DFE519}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9AA98223-1718-DF64-BACE-ADA9A1B06327}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9AA98223-1718-DF64-BACE-ADA9A1B06327}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9AA98223-1718-DF64-BACE-ADA9A1B06327}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9AA98223-1718-DF64-BACE-ADA9A1B06327}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A01D3367-9983-A75C-F63F-33FDB1DFE519}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A01D3367-9983-A75C-F63F-33FDB1DFE519}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A01D3367-9983-A75C-F63F-33FDB1DFE519}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A01D3367-9983-A75C-F63F-33FDB1DFE519}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {422E571F-7B88-41FC-B014-BF5F6E6E329F}
+	EndGlobalSection
+EndGlobal
