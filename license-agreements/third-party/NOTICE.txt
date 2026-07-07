@@ -1,0 +1,132 @@
+
+ WebMcpKit for Blazor 1.0.0-preview.1                                                                  Updated July 2026
+
+ ----------------------------------------------------------------------------------------------------------------------------
+ NOTICES REPORT
+ ----------------------------------------------------------------------------------------------------------------------------
+
+ Portions of the Products include certain open source and commercial third-party components listed below ("Third-Party
+ Components"). The authors of the Third-Party Components require Progress Software Corporation ("PSC") to include the
+ following notices and additional licensing terms as a condition of PSC's use of such Third-Party Components. You
+ acknowledge that the authors of the Third-Party Components have no obligation to provide support to you for the Third-Party
+ Components or the Product. You hereby undertake to comply with all licenses related to the applicable Third-Party
+ Components. Notwithstanding anything to the contrary, to the extent that any of the terms and conditions of the Progress
+ Agreement conflict, vary, or are in addition to the terms and conditions of the aforementioned third-party licenses for these
+ technologies, such terms and conditions are offered by PSC alone and not by any other party.
+
+ ----------------------------------------------------------------------------------------------------------------------------
+ Report Content
+   - General License Information
+   - Components
+   - License Data and Text
+ ----------------------------------------------------------------------------------------------------------------------------
+
+ General License Information:
+
+ ----------------------------------------------------------------------------------------------------------------------------
+
+  GENERATIVE ARTIFICIAL INTELLIGENCE INTEGRATION
+  If the Software documentation specifies integration with some form of generative artificial intelligence (AI), then the
+  Software will include a configuration to connect to AI. You acknowledge that a separate license or subscription access
+  to AI governed by the terms and conditions of a license agreement from AI licensor will be required for use and access of
+  AI capabilities integrated with the Software. You will be responsible to comply with the terms of such license agreement
+  for a valid use of AI. You acknowledge and accept that Progress is not a party to the license agreement between You
+  and AI licensor for AI use, and as a result Progress does not have any control over AI and its availability, and Progress
+  disclaims any and all liabilities for any output, error, damages, loss, etc., or any other result of Your use of AI
+  integrated with the Software.
+
+ ----------------------------------------------------------------------------------------------------------------------------
+
+ NOTICE FROM PROGRESS SOFTWARE CORPORATION: Additional notices may be included in the release notes or other
+ documentation that accompanies updates  received in connection with support of the Product.
+
+ ----------------------------------------------------------------------------------------------------------------------------
+
+Components: 
+
+| -------------------------------------- | ------------------------------------- | ---------------------------------------- |
+|               Component                |                Origin                 |                 License                  |
+| -------------------------------------- | ------------------------------------- | ---------------------------------------- |
+| Microsoft.AspNetCore.Authorization     |                                       | MIT License                              |
+|   10.0.9                               |                                       |                                          |
+| Microsoft.AspNetCore.Components 10.0.9 | https://asp.net/                      | MIT License                              |
+| Microsoft.AspNetCore.Components.Forms  | https://asp.net/                      | MIT License                              |
+|   10.0.9                               |                                       |                                          |
+| Microsoft.AspNetCore.Components.Web    | https://asp.net/                      | MIT License                              |
+|   10.0.9                               |                                       |                                          |
+| Microsoft.AspNetCore.Components.WebAss | https://asp.net/                      | MIT License                              |
+|   embly 10.0.9                         |                                       |                                          |
+| Microsoft.AspNetCore.Metadata 10.0.9   | https://asp.net/                      | MIT License                              |
+| Microsoft.Extensions.Configuration     | http://www.nuget.org/packages/Microso | MIT License                              |
+|   10.0.9                               |   ft.Extensions.Configuration         |                                          |
+| Microsoft.Extensions.Configuration.Abs | http://www.nuget.org/packages/Microso | MIT License                              |
+|   tractions 10.0.9                     |   ft.Extensions.Configuration.Abstrac |                                          |
+|                                        |   tions                               |                                          |
+| Microsoft.Extensions.Configuration.Bin | http://www.nuget.org/packages/Microso | MIT License                              |
+|   der 10.0.9                           |   ft.Extensions.Configuration.Binder  |                                          |
+| Microsoft.Extensions.Configuration.Fil |                                       | MIT License                              |
+|   eExtensions 10.0.9                   |                                       |                                          |
+| Microsoft.Extensions.Configuration.Jso |                                       | MIT License                              |
+|   n 10.0.9                             |                                       |                                          |
+| Microsoft.Extensions.DependencyInjecti | http://www.nuget.org/packages/Microso | MIT License                              |
+|   on 10.0.9                            |   ft.Extensions.DependencyInjection   |                                          |
+| Microsoft.Extensions.DependencyInjecti | http://www.nuget.org/packages/Microso | MIT License                              |
+|   on.Abstractions 10.0.9               |   ft.Extensions.DependencyInjection.A |                                          |
+|                                        |   bstractions                         |                                          |
+| Microsoft.Extensions.Diagnostics       | https://dot.net/                      | MIT License                              |
+|   10.0.9                               |                                       |                                          |
+| Microsoft.Extensions.Diagnostics.Abstr | https://dot.net/                      | MIT License                              |
+|   actions 10.0.9                       |                                       |                                          |
+| Microsoft.Extensions.FileProviders.Abs | http://www.nuget.org/packages/Microso | MIT License                              |
+|   tractions 10.0.9                     |   ft.Extensions.FileProviders.Abstrac |                                          |
+|                                        |   tions                               |                                          |
+| Microsoft.Extensions.FileProviders.Phy |                                       | MIT License                              |
+|   sical 10.0.9                         |                                       |                                          |
+| Microsoft.Extensions.FileSystemGlobbin |                                       | MIT License                              |
+|   g 10.0.9                             |                                       |                                          |
+| Microsoft.Extensions.Logging 10.0.9    | http://www.nuget.org/packages/Microso | MIT License                              |
+|                                        |   ft.Extensions.Logging               |                                          |
+| Microsoft.Extensions.Logging.Abstracti | http://www.nuget.org/packages/Microso | MIT License                              |
+|   ons 10.0.9                           |   ft.Extensions.Logging.Abstractions  |                                          |
+| Microsoft.Extensions.Options 10.0.9    | http://www.nuget.org/packages/Microso | MIT License                              |
+|                                        |   ft.Extensions.Options               |                                          |
+| Microsoft.Extensions.Options.Configura | http://www.nuget.org/packages/Microso | MIT License                              |
+|   tionExtensions 10.0.9                |   ft.Extensions.Options.Configuration |                                          |
+|                                        |   Extensions                          |                                          |
+| Microsoft.Extensions.Primitives 10.0.9 | https://www.nuget.org/packages/Micros | MIT License                              |
+|                                        |   oft.Extensions.Primitives           |                                          |
+| Microsoft.Extensions.Validation 10.0.9 | https://asp.net/                      | MIT License                              |
+| Microsoft.JSInterop 10.0.9             | https://www.asp.net/                  | MIT License                              |
+| Microsoft.JSInterop.WebAssembly 10.0.9 | https://asp.net/                      | MIT License                              |
+| -------------------------------------- | ------------------------------------- | ---------------------------------------- |
+
+-------------------------------------------------------------------------------------------------------------------------
+License Data and Text:
+-------------------------------------------------------------------------------------------------------------------------
+
+MIT License
+(Microsoft.AspNetCore.Authorization 10.0.9, Microsoft.AspNetCore.Components 10.0.9, Microsoft.AspNetCore.Components.Forms 10.0.9, Microsoft.AspNetCore.Components.Web 10.0.9, Microsoft.AspNetCore.Components.WebAssembly 10.0.9, Microsoft.AspNetCore.Metadata 10.0.9, Microsoft.Extensions.Configuration 10.0.9, Microsoft.Extensions.Configuration.Abstractions 10.0.9, Microsoft.Extensions.Configuration.Binder 10.0.9, Microsoft.Extensions.Configuration.FileExtensions 10.0.9, Microsoft.Extensions.Configuration.Json 10.0.9, Microsoft.Extensions.DependencyInjection 10.0.9, Microsoft.Extensions.DependencyInjection.Abstractions 10.0.9, Microsoft.Extensions.Diagnostics 10.0.9, Microsoft.Extensions.Diagnostics.Abstractions 10.0.9, Microsoft.Extensions.FileProviders.Abstractions 10.0.9, Microsoft.Extensions.FileProviders.Physical 10.0.9, Microsoft.Extensions.FileSystemGlobbing 10.0.9, Microsoft.Extensions.Logging 10.0.9, Microsoft.Extensions.Logging.Abstractions 10.0.9, Microsoft.Extensions.Options 10.0.9, Microsoft.Extensions.Options.ConfigurationExtensions 10.0.9, Microsoft.Extensions.Primitives 10.0.9, Microsoft.Extensions.Validation 10.0.9, Microsoft.JSInterop 10.0.9, Microsoft.JSInterop.WebAssembly 10.0.9)
+
+The MIT License
+===============
+
+[Copyright notice for each component version subject to this license can be located via the origin url provided in the Component Summary above]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in the
+Software without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
