@@ -57,7 +57,7 @@ public abstract class WebMcpComponentBase : ComponentBase, IAsyncDisposable
             var toolAttr = method.GetCustomAttribute<WebMcpToolAttribute>();
             if (toolAttr is null) continue;
 
-            var definition = WebMcpSchemaBuilder.Build(method, toolAttr, ToolInvoker.CreateToolExecutor(method, this));
+            var definition = WebMcpSchemaBuilder.Build(method, toolAttr, ToolInvoker.CreateToolExecutor(method, this, toolAttr.Name));
             await WebMcpRegistry.RegisterToolAsync(definition);
             _registeredTools.Add(definition.Name);
         }

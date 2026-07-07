@@ -1,17 +1,18 @@
 ﻿using System.Reflection;
 using System.Text.Json;
 using Blazor.WebMcpKit.Infrastructure;
+using Microsoft.Extensions.Logging;
 
 namespace Blazor.WebMcpKit.Services;
 
 internal static class ToolInvoker
 {
-    public static Func<JsonElement, Task<string>> CreateToolExecutor(MethodInfo method, object instance)
+    public static Func<JsonElement, Task<string>> CreateToolExecutor(MethodInfo method, object instance, string toolName, ILogger? logger = null)
     {
         return async (JsonElement args) =>
         {
             var parameters = MapParametersFromJson(method, args);
-            return await InvokeToolMethodAsync(method, instance, parameters);
+            return await InvokeToolMethodAsync(method, instance, parameters, toolName, logger);
         };
     }
 
@@ -56,7 +57,7 @@ internal static class ToolInvoker
 
     private static bool ShouldIgnoreParameter(ParameterInfo param) => param.IsExcluded();
 
-    private static async Task<string> InvokeToolMethodAsync(MethodInfo method, object instance, object?[] parameters)
+    private static async Task<string> InvokeToolMethodAsync(MethodInfo method, object instance, object?[] parameters, string toolName, ILogger? logger)
     {
         try
         {
@@ -65,11 +66,13 @@ internal static class ToolInvoker
         }
         catch (TargetInvocationException tie) when (tie.InnerException is not null)
         {
-            return $"Error in tool '{method.Name}': {tie.InnerException.Message}";
+            logger?.LogError(tie.InnerException, "WebMCP tool '{ToolName}' threw an exception.", toolName);
+            return $"Tool '{toolName}' failed.";
         }
         catch (Exception ex)
         {
-            return $"Error in tool '{method.Name}': {ex.Message}";
+            logger?.LogError(ex, "WebMCP tool '{ToolName}' threw an unexpected exception.", toolName);
+            return $"Tool '{toolName}' failed.";
         }
     }
 
