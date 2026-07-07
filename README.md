@@ -1,5 +1,7 @@
 # Blazor.WebMcpKit
 
+Created by the [Telerik UI for Blazor](https://www.telerik.com/blazor-ui) team, Blazor.WebMCPKit is an open-source library that enables any Blazor component to expose WebMCP tools and become agent-aware.
+
 A lightweight library for exposing Blazor component methods as [WebMCP](https://webmcp.ai/) tools that AI agents can discover and invoke directly in the browser.
 
 ---

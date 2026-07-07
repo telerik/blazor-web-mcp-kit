@@ -15,6 +15,7 @@
     <Company>Your Company</Company>
     <Product>Blazor.WebMcpKit</Product>
     <Description>
+      Created by the Telerik UI for Blazor team, Blazor.WebMCPKit is an open-source library that enables any Blazor component to expose WebMCP tools and become agent-aware.
       JS-free C# API to register Blazor component methods as WebMCP tools
       for document.modelContext in Chrome. Supports attribute-based and
       programmatic registration, JSON Schema generation, cross-origin exposure
