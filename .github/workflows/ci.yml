@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Check out branch
-        uses: telerik/actions/checkout@master
+        uses: actions/checkout@v6
 
       - name: Build
         run: dotnet build Blazor.WebMcpKit/Blazor.WebMcpKit.csproj --configuration Release

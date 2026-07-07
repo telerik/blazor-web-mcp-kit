@@ -1,7 +1,6 @@
 name: TruffleHog
 
 on:
-  workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened]
   schedule:
@@ -17,7 +16,7 @@ jobs:
 
     steps:
       - name: Check out branch
-        uses: telerik/actions/checkout@master
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0 # Fetch all branches
 

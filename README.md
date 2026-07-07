@@ -29,10 +29,10 @@ builder.Services.AddWebMcp();
 
 ## Namespaces
 
-| Namespace | Contains |
-|---|---|
-| `Blazor.WebMcpKit` | Everything you need: `WebMcpComponentBase`, `WebMcpToolAttribute`, `WebMcpParamAttribute`, `WebMcpIgnoreAttribute`, `IWebMcpRegistry`, `WebMcpToolDefinition`, `WebMcpToolAnnotations`, `WebMcpInputSchema` |
-| `Blazor.WebMcpKit.Extensions` | `AddWebMcp()` — the `IServiceCollection` extension used in `Program.cs` |
+| Namespace                     | Contains                                                                                                                                                                                                    |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Blazor.WebMcpKit`            | Everything you need: `WebMcpComponentBase`, `WebMcpToolAttribute`, `WebMcpParamAttribute`, `WebMcpIgnoreAttribute`, `IWebMcpRegistry`, `WebMcpToolDefinition`, `WebMcpToolAnnotations`, `WebMcpInputSchema` |
+| `Blazor.WebMcpKit.Extensions` | `AddWebMcp()` — the `IServiceCollection` extension used in `Program.cs`                                                                                                                                     |
 
 Add the following `@using` to your `_Imports.razor` (or per-component) to access all public types:
 
@@ -80,22 +80,22 @@ Inherit from `WebMcpComponentBase` and decorate methods with `[WebMcpTool]`. Too
 
 ### `[WebMcpTool]` options
 
-| Property | Type | Description |
-|---|---|---|
-| `name` *(ctor)* | `string` | Tool name in `snake_case`. Must be unique per page. |
-| `Description` | `string` | Natural-language description used by the agent to decide when to call the tool. |
-| `ReadOnly` | `bool` | `true` for read-only operations (search, list). Default `false`. |
-| `UntrustedContent` | `bool` | `true` when the tool returns user-generated or external data. Default `false`. |
-| `ExposedTo` | `string?` | Comma-separated HTTPS origins allowed to access this tool cross-origin. |
+| Property           | Type      | Description                                                                     |
+| ------------------ | --------- | ------------------------------------------------------------------------------- |
+| `name` _(ctor)_    | `string`  | Tool name in `snake_case`. Must be unique per page.                             |
+| `Description`      | `string`  | Natural-language description used by the agent to decide when to call the tool. |
+| `ReadOnly`         | `bool`    | `true` for read-only operations (search, list). Default `false`.                |
+| `UntrustedContent` | `bool`    | `true` when the tool returns user-generated or external data. Default `false`.  |
+| `ExposedTo`        | `string?` | Comma-separated HTTPS origins allowed to access this tool cross-origin.         |
 
 ### `[WebMcpParam]` options
 
-| Property | Type | Description |
-|---|---|---|
-| `description` *(ctor)* | `string` | Natural-language description of the parameter. |
-| `Required` | `bool` | Whether the agent must supply this parameter. Default `false`. |
-| `Enum` | `string[]?` | Restricts the parameter to a fixed set of string values. |
-| `EnumTitles` | `string[]?` | Human-readable label for each `Enum` value (must match length). |
+| Property               | Type        | Description                                                     |
+| ---------------------- | ----------- | --------------------------------------------------------------- |
+| `description` _(ctor)_ | `string`    | Natural-language description of the parameter.                  |
+| `Required`             | `bool`      | Whether the agent must supply this parameter. Default `false`.  |
+| `Enum`                 | `string[]?` | Restricts the parameter to a fixed set of string values.        |
+| `EnumTitles`           | `string[]?` | Human-readable label for each `Enum` value (must match length). |
 
 ### `[WebMcpIgnore]`
 
@@ -165,3 +165,8 @@ Use `IWebMcpRegistry` directly when you need conditional or dynamic tool registr
 ## Trying the tools with an agent
 
 Open the playground page in the browser and connect a WebMCP-compatible agent. A quick way to do this is the [Telerik WebMCP browser extension](https://www.telerik.com/blazor-ui/documentation/ai/web-mcp/extension), which exposes the registered tools to any MCP-aware AI assistant.
+
+## Legal Notice
+
+Progress reserves all rights in any Progress or Telerik trademarks displayed or used within any of the materials.
+Any future versions or updates of the Works may be licensed under different terms.
